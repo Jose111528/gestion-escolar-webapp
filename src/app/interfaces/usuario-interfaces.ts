@@ -4,16 +4,54 @@
 
 /// Interfaz datos de usuario de maestro
 export interface DatosMaestro {
-    id: number;
-    id_trabajador: number;
+    id?: number;
     first_name: string;
     last_name: string;
     email: string;
+    password?: string; 
+    id_trabajador: string | number;
     fecha_nacimiento: string;
     telefono: string;
     rfc: string;
     cubiculo: string;
-    area_investigacion: number;
+    area_investigacion: string;
+    materias_array: string[];
+    campus: 'CU San Manuel' | 'CU2';
+    sueldo_estimado: number;
 }
 
-//TODO: Crear interfaces para alumno y administrador
+/// Interfaz datos de usuario de alumno
+export interface DatosAlumno {
+    id?: number;
+    first_name: string;
+    last_name: string;
+    email: string;
+    password?: string;
+    matricula: string;
+    fecha_nacimiento: string;
+    curp: string;
+    rfc: string;
+    edad: number;
+    telefono: string;
+    ocupacion: string;
+    carrera: string;
+    materias_array: string[];
+    direccion: string;
+    sexo: 'Masculino' | 'Femenino' | 'Prefiero no decirlo';
+}
+
+/// Interfaz datos de usuario de administrador
+export interface DatosAdmin {
+    id?: number;
+    first_name: string;
+    last_name: string;
+    email: string;
+    password?: string;
+    clave_admin: string;
+    telefono: string;
+    rfc: string;
+    edad: number;
+    ocupacion: string;
+    categoria: 'Tiempo Completo' | 'Medio Tiempo' | 'Hora-Clase';
+    grado_academico: string;
+}

@@ -1,4 +1,3 @@
-<!-- Formulario de registro para administradores -->
 <div class="wrapper">
   <div class="section-registro">
     <div class="body-registro">
@@ -7,7 +6,6 @@
           <label class="title-user" for="tipo_usuario">Ingresa los datos del administrador</label>
         </div>
       </div>
-      <!-- Aquí empiezan los campos del formulario -->
       <mat-form-field class="mat-input" appearance="outline">
         <mat-label>ID de administrador</mat-label>
         <input matInput [(ngModel)]="admin.clave_admin" name="clave_admin" placeholder="Escribe clave de administrador">
@@ -102,7 +100,27 @@
       <div class="invalid-feedback">{{ errors.ocupacion }}</div>
       }
 
-      <!-- En esta clase se definen los botones para guardar o actualizar el registro -->
+      <div class="col-12 mt-2 mb-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Categoría</mat-label>
+          <mat-select [(ngModel)]="admin.categoria" name="categoria">
+            <mat-option value="Tiempo Completo">Tiempo Completo</mat-option>
+            <mat-option value="Medio Tiempo">Medio Tiempo</mat-option>
+            <mat-option value="Hora-Clase">Hora-Clase</mat-option>
+          </mat-select>
+        </mat-form-field>
+        @if (errors.categoria) {
+          <div class="invalid-feedback" style="margin-top: -15px; margin-bottom: 15px;">{{ errors.categoria }}</div>
+        }
+      </div>
+
+      <mat-form-field class="mat-input" appearance="outline">
+        <mat-label>Grado Académico</mat-label>
+        <input matInput [(ngModel)]="admin.grado_academico" name="grado_academico" placeholder="Ej. Maestría en Ciencias">
+      </mat-form-field>
+      @if (errors.grado_academico) {
+      <div class="invalid-feedback">{{ errors.grado_academico }}</div>
+      }
       <div class="section-buttons">
         <button class="btn btn-danger" (click)="regresar()">Cancelar</button>
         @if(!editar){

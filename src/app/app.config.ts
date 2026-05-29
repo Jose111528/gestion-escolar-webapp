@@ -13,7 +13,9 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
+    
     provideNgxMask(),
     { provide: MAT_DATE_LOCALE, useValue: 'es-MX' },
+    
   ]
 };

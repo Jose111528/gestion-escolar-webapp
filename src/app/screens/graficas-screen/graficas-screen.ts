@@ -3,6 +3,8 @@ import { SHARED_IMPORTS } from '../../shared/shared.imports';
 import DatalabelsPlugin from 'chartjs-plugin-datalabels';
 import { AdministradoresService } from '../../services/administradores-service';
 import { NotificationService } from '../../services/tools/notification-service';
+import { Chart, registerables } from 'chart.js';
+Chart.register(...registerables);
 
 @Component({
   selector: 'app-graficas-screen',
@@ -13,55 +15,47 @@ import { NotificationService } from '../../services/tools/notification-service';
   styleUrl: './graficas-screen.scss',
 })
 export class GraficasScreen implements OnInit {
-  //Agregar chartjs-plugin-datalabels
   //Variables
-
   public total_user: any = {};
 
-  //Histograma
+  // 1. Histograma
   lineChartData = {
     labels: ["Administradores", "Maestros", "Alumnos"],
     datasets: [
       {
-        data: [89, 34, 43],
+        data: [0, 0, 0], // Inicializado en 0
         label: 'Registro de usuarios',
         backgroundColor: '#F88406'
       }
     ]
   }
-  lineChartOption = {
-    responsive: false
-  }
+  lineChartOption = { responsive: false }
   lineChartPlugins = [DatalabelsPlugin];
 
-  //Barras
+  // 2. Barras (Ajustado para usuarios en lugar de eventos)
   barChartData = {
-    labels: ["Congreso", "FePro", "Presentación Doctoral", "Feria Matemáticas", "T-System"],
+    labels: ["Administradores", "Maestros", "Alumnos"],
     datasets: [
       {
-        data: [34, 43, 54, 28, 74],
-        label: 'Eventos Académicos',
+        data: [0, 0, 0], // Inicializado en 0
+        label: 'Registro de usuarios',
         backgroundColor: [
           '#F88406',
           '#FCFF44',
-          '#82D3FB',
-          '#FB82F5',
-          '#2AD84A'
+          '#82D3FB'
         ]
       }
     ]
   }
-  barChartOption = {
-    responsive: false
-  }
+  barChartOption = { responsive: false }
   barChartPlugins = [DatalabelsPlugin];
 
-  //Circular
+  // 3. Circular
   pieChartData = {
     labels: ["Administradores", "Maestros", "Alumnos"],
     datasets: [
       {
-        data: [89, 34, 43],
+        data: [0, 0, 0], // Inicializado en 0
         label: 'Registro de usuarios',
         backgroundColor: [
           '#FCFF44',
@@ -71,17 +65,15 @@ export class GraficasScreen implements OnInit {
       }
     ]
   }
-  pieChartOption = {
-    responsive: false
-  }
+  pieChartOption = { responsive: false }
   pieChartPlugins = [DatalabelsPlugin];
 
-  // Doughnut
+  // 4. Doughnut
   doughnutChartData = {
     labels: ["Administradores", "Maestros", "Alumnos"],
     datasets: [
       {
-        data: [89, 34, 43],
+        data: [0, 0, 0], // Inicializado en 0
         label: 'Registro de usuarios',
         backgroundColor: [
           '#F88406',
@@ -91,9 +83,7 @@ export class GraficasScreen implements OnInit {
       }
     ]
   }
-  doughnutChartOption = {
-    responsive: false
-  }
+  doughnutChartOption = { responsive: false }
   doughnutChartPlugins = [DatalabelsPlugin];
 
   constructor(
@@ -112,11 +102,32 @@ export class GraficasScreen implements OnInit {
         this.total_user = response;
         console.log("Total de usuarios: ", this.total_user);
 
-        this.notificationService.success("Total de usuarios registrados por cada rol obtenido correctamente");
+    
+        const admins = this.total_user.total_admins || 0;
+        const maestros = this.total_user.total_maestros || 0;
+        const alumnos = this.total_user.total_alumnos || 0;
+
+        const arregloDatos = [admins, maestros, alumnos];
+        // 1. Inyectar datos en Histograma
+        this.lineChartData.datasets[0].data = arregloDatos;
+        this.lineChartData = { ...this.lineChartData };
+
+        // 2. Inyectar datos en Barras
+        this.barChartData.datasets[0].data = arregloDatos;
+        this.barChartData = { ...this.barChartData };
+
+        // 3. Inyectar datos en Circular
+        this.pieChartData.datasets[0].data = arregloDatos;
+        this.pieChartData = { ...this.pieChartData };
+
+        // 4. Inyectar datos en Doughnut
+        this.doughnutChartData.datasets[0].data = arregloDatos;
+        this.doughnutChartData = { ...this.doughnutChartData };
+
+        this.notificationService.success("Total de usuarios obtenidos correctamente");
       }, (error) => {
-        this.notificationService.error("No se pudo obtener el total de cada rol de usuarios");
+        this.notificationService.error("No se pudo obtener el total de usuarios");
       }
     );
   }
-
 }

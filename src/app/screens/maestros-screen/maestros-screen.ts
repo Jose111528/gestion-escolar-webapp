@@ -30,8 +30,8 @@ export class MaestrosScreen implements OnInit {
   public displayedColumns: string[] = [
     'id_trabajador',
     'nombre',
-    'email',
-    'fecha_nacimiento',
+    'campus',
+    'sueldo',
     'telefono',
     'rfc',
     'cubiculo',

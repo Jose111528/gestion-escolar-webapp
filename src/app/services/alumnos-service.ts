@@ -42,7 +42,9 @@ export class AlumnosService {
       'telefono': '',
       'ocupacion': '',
       'carrera': '',           // <-- Restaurado para evitar errores
-      'materias_array': []     // <-- Restaurado para evitar errores
+      'materias_array': [],   // <-- Restaurado para evitar errores
+      'direccion': '',        // <-- Restaurado para evitar errores
+      'sexo': ''              // <-- Restaurado para evitar errores
     }
   }
 
@@ -114,6 +116,12 @@ export class AlumnosService {
 
     if (!this.validatorService.required(data["ocupacion"])) {
       error["ocupacion"] = this.errorService.required;
+    }
+    if (!this.validatorService.required(data["direccion"])) {
+      error["direccion"] = this.errorService.required;
+    }
+    if (!this.validatorService.required(data["sexo"])) {
+      error["sexo"] = this.errorService.required;
     }
 
     return error;

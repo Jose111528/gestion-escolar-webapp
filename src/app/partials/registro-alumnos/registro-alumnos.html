@@ -117,6 +117,27 @@
       <div class="invalid-feedback">{{ errors.ocupacion }}</div>
       }
 
+      <mat-form-field class="mat-input" appearance="outline">
+        <mat-label>Dirección</mat-label>
+        <input matInput [(ngModel)]="alumno.direccion" name="direccion" placeholder="Calle, Número, Colonia, CP...">
+      </mat-form-field>
+      @if (errors.direccion) {
+      <div class="invalid-feedback">{{ errors.direccion }}</div>
+      }
+
+      <div class="col-12 mt-3">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Sexo</mat-label>
+          <mat-select [(ngModel)]="alumno.sexo" name="sexo">
+            <mat-option value="Masculino">Masculino</mat-option>
+            <mat-option value="Femenino">Femenino</mat-option>
+            <mat-option value="Prefiero no decirlo">Prefiero no decirlo</mat-option>
+          </mat-select>
+        </mat-form-field>
+        @if (errors.sexo) {
+          <div class="invalid-feedback" style="margin-top: -15px; margin-bottom: 15px;">{{ errors.sexo }}</div>
+        }
+      </div>
       <div class="col-12 mt-3">
         <mat-form-field appearance="outline" class="w-100">
           <mat-label>Carrera que cursa</mat-label>

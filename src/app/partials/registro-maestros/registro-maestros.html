@@ -113,6 +113,27 @@
       <div class="invalid-feedback">{{ errors.area_investigacion }}</div>
       }
 
+      <div class="row mt-3 mb-1">
+        <div class="form-group col-12">
+          <label class="title-user" style="font-size: 14px; font-weight: 500; color: #555;">Campus Asignado</label>
+        </div>
+      </div>
+      <mat-radio-group [(ngModel)]="maestro.campus" name="campus" class="d-flex gap-4 mb-3">
+        <mat-radio-button value="CU San Manuel">CU San Manuel</mat-radio-button>
+        <mat-radio-button value="CU2">CU2</mat-radio-button>
+      </mat-radio-group>
+      @if (errors.campus) {
+      <div class="invalid-feedback d-block mb-3" style="margin-top: -10px;">{{ errors.campus }}</div>
+      }
+
+      <mat-form-field class="mat-input mt-2" appearance="outline">
+        <mat-label>Sueldo Estimado</mat-label>
+        <span matPrefix>$ &nbsp;</span>
+        <input matInput type="number" [(ngModel)]="maestro.sueldo_estimado" name="sueldo_estimado" placeholder="Ej. 15000.50">
+      </mat-form-field>
+      @if (errors.sueldo_estimado) {
+      <div class="invalid-feedback d-block">{{ errors.sueldo_estimado }}</div>
+      }
       <div class="select-materias">
         <div class="row mt-3 mb-3">
           <div class="form-group col-12">
